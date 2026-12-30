@@ -23,7 +23,9 @@ import agent as package
 from agent.schemas import ProspectBatch
 
 try:
-    os.environ.setdefault("MISTRAL_CLIENT_API_KEY", mistral_app_token())
+    _token = mistral_app_token()
+    os.environ.setdefault("MISTRAL_API_KEY", _token)
+    os.environ.setdefault("MISTRAL_CLIENT_API_KEY", _token)
 except MistralNotConfiguredError:
     pass
 
