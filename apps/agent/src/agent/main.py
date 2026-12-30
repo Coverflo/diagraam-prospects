@@ -12,12 +12,20 @@ tool-specific guidance belongs in the tool's description, or in a capability's
 `instructions/<name>.md` fragment.
 """
 
+import os
+
 import mistralai.agents as agents
 from env.agents import env as agent_env
+from utils.mistral import MistralNotConfiguredError, mistral_app_token
 from mistralai_capabilities.agents.assembly import assemble
 
 import agent as package
 from agent.schemas import ProspectBatch
+
+try:
+    os.environ.setdefault("MISTRAL_CLIENT_API_KEY", mistral_app_token())
+except MistralNotConfiguredError:
+    pass
 
 # For a shell or Python, replace the files-only sandbox before spreading the fields (`environment=` beside
 # `**assemble(package)` is a duplicate keyword):

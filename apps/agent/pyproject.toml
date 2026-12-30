@@ -17,6 +17,7 @@ dependencies = [
     "pydantic>=2.14.1",
     "mistralai>=3.6.0",
     "email-validator>=2.4.0",
+    "utils",
 ]
 
 [dependency-groups]
@@ -38,6 +39,7 @@ module-name = "agent"
 
 [tool.uv.sources]
 env = { workspace = true }
+utils = { workspace = true }
 
 # The SDK's CLI (`agents info|chat|serve|run-worker|deploy`, and `mistral agents ...`) loads the agent
 # from this entrypoint (module:attr). It resolves through the installed `agent` package, so the CLI,

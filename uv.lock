@@ -51,6 +51,7 @@ dependencies = [
     { name = "mistralai" },
     { name = "mistralai-agents", extra = ["bashkit"] },
     { name = "pydantic" },
+    { name = "utils" },
 ]
 
 [package.dev-dependencies]
@@ -67,6 +68,7 @@ requires-dist = [
     { name = "mistralai", specifier = ">=3.6.0" },
     { name = "mistralai-agents", extras = ["bashkit"], specifier = "==1.2.1" },
     { name = "pydantic", specifier = ">=2.14.1" },
+    { name = "utils", editable = "packages/py/utils" },
 ]
 
 [package.metadata.requires-dev]
