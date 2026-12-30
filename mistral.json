@@ -4,7 +4,8 @@
   "name": "diagraam-prospects",
   "deployment": {
     "organizationId": "4781093e-f769-4f79-9e5c-650f633d170d",
-    "workspaceId": "173487ae-c83d-419d-a2c0-ebfd65b64983"
+    "workspaceId": "173487ae-c83d-419d-a2c0-ebfd65b64983",
+    "appId": "01a2c62a-da32-7698-814d-8e23ce8aff5d"
   },
   "modules": [
     {
