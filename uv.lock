@@ -46,10 +46,12 @@ name = "agent"
 version = "0.1.0"
 source = { editable = "apps/agent" }
 dependencies = [
+    { name = "email-validator" },
     { name = "env" },
     { name = "mistralai" },
     { name = "mistralai-agents", extra = ["bashkit"] },
     { name = "pydantic" },
+    { name = "utils" },
 ]
 
 [package.dev-dependencies]
@@ -61,10 +63,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "email-validator", specifier = ">=2.4.0" },
     { name = "env", editable = "packages/py/env" },
     { name = "mistralai", specifier = ">=3.6.0" },
     { name = "mistralai-agents", extras = ["bashkit"], specifier = "==1.2.1" },
     { name = "pydantic", specifier = ">=2.14.1" },
+    { name = "utils", editable = "packages/py/utils" },
 ]
 
 [package.metadata.requires-dev]
@@ -2682,6 +2686,8 @@ name = "workflows-app"
 version = "0.1.0"
 source = { editable = "apps/worker" }
 dependencies = [
+    { name = "agent" },
+    { name = "db" },
     { name = "env" },
     { name = "mistralai" },
     { name = "mistralai-workflows", extra = ["mistralai"] },
@@ -2699,6 +2705,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "agent", editable = "apps/agent" },
+    { name = "db", editable = "packages/py/db" },
     { name = "env", editable = "packages/py/env" },
     { name = "mistralai", specifier = ">=3.6.0" },
     { name = "mistralai-workflows", extras = ["mistralai"], specifier = ">=4.0.2,<5.0.0" },
