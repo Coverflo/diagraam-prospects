@@ -46,6 +46,7 @@ name = "agent"
 version = "0.1.0"
 source = { editable = "apps/agent" }
 dependencies = [
+    { name = "email-validator" },
     { name = "env" },
     { name = "mistralai" },
     { name = "mistralai-agents", extra = ["bashkit"] },
@@ -61,6 +62,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "email-validator", specifier = ">=2.4.0" },
     { name = "env", editable = "packages/py/env" },
     { name = "mistralai", specifier = ">=3.6.0" },
     { name = "mistralai-agents", extras = ["bashkit"], specifier = "==1.2.1" },
@@ -1340,6 +1342,10 @@ wheels = [
 [package.optional-dependencies]
 bashkit = [
     { name = "bashkit" },
+]
+sessions-client = [
+    { name = "httpx" },
+    { name = "mistralai-vibe-harness" },
 ]
 
 [[package]]
@@ -2682,8 +2688,10 @@ name = "workflows-app"
 version = "0.1.0"
 source = { editable = "apps/worker" }
 dependencies = [
+    { name = "db" },
     { name = "env" },
     { name = "mistralai" },
+    { name = "mistralai-agents", extra = ["sessions-client"] },
     { name = "mistralai-workflows", extra = ["mistralai"] },
     { name = "pydantic" },
     { name = "structlog" },
@@ -2699,8 +2707,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "db", editable = "packages/py/db" },
     { name = "env", editable = "packages/py/env" },
     { name = "mistralai", specifier = ">=3.6.0" },
+    { name = "mistralai-agents", extras = ["sessions-client"], specifier = "==1.2.1" },
     { name = "mistralai-workflows", extras = ["mistralai"], specifier = ">=4.0.2,<5.0.0" },
     { name = "pydantic", specifier = ">=2.14.1" },
     { name = "structlog", specifier = ">=25.5.0" },

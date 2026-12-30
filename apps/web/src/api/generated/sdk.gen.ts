@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses } from './types.gen';
+import type { HealthData, HealthResponses, ListProspectsData, ListProspectsErrors, ListProspectsResponses, UpdateProspectStatusData, UpdateProspectStatusErrors, UpdateProspectStatusResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -25,3 +25,20 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
  * service answers. ``degraded`` when one does not; the response is 200 either way.
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/api/health', ...options });
+
+/**
+ * Read Prospects
+ */
+export const listProspects = <ThrowOnError extends boolean = false>(options?: Options<ListProspectsData, ThrowOnError>): RequestResult<ListProspectsResponses, ListProspectsErrors, ThrowOnError> => (options?.client ?? client).get<ListProspectsResponses, ListProspectsErrors, ThrowOnError>({ url: '/api/v1/prospects', ...options });
+
+/**
+ * Update Prospect Status
+ */
+export const updateProspectStatus = <ThrowOnError extends boolean = false>(options: Options<UpdateProspectStatusData, ThrowOnError>): RequestResult<UpdateProspectStatusResponses, UpdateProspectStatusErrors, ThrowOnError> => (options.client ?? client).patch<UpdateProspectStatusResponses, UpdateProspectStatusErrors, ThrowOnError>({
+    url: '/api/v1/prospects/{prospect_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});

@@ -17,6 +17,7 @@ from env.agents import env as agent_env
 from mistralai_capabilities.agents.assembly import assemble
 
 import agent as package
+from agent.schemas import ProspectBatch
 
 # For a shell or Python, replace the files-only sandbox before spreading the fields (`environment=` beside
 # `**assemble(package)` is a duplicate keyword):
@@ -26,6 +27,7 @@ import agent as package
 agent = agents.Agent(
     model=agent_env.agent_model,
     name=agent_env.agent_name,
-    description="Answers with the tools, connectors and skills of the app's installed capabilities.",
+    description="Finds verified event-organizer prospects for Diagraam using public web sources.",
+    output_type=ProspectBatch,
     **assemble(package),
 )

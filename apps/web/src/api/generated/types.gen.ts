@@ -19,6 +19,16 @@ export type DependencyStatus = {
 };
 
 /**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
+};
+
+/**
  * HealthResponse
  */
 export type HealthResponse = {
@@ -38,6 +48,77 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * ProspectRead
+ */
+export type ProspectRead = {
+    /**
+     * Company
+     */
+    company: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Email
+     */
+    email: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+    /**
+     * Source Url
+     */
+    source_url: string;
+    status: ProspectStatus;
+};
+
+/**
+ * ProspectStatus
+ */
+export type ProspectStatus = 'pending' | 'valid' | 'review';
+
+/**
+ * ProspectStatusUpdate
+ */
+export type ProspectStatusUpdate = {
+    status: ProspectStatus;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +134,69 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type ListProspectsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Status
+         */
+        status?: ProspectStatus | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/prospects';
+};
+
+export type ListProspectsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListProspectsError = ListProspectsErrors[keyof ListProspectsErrors];
+
+export type ListProspectsResponses = {
+    /**
+     * Response List Prospects
+     *
+     * Successful Response
+     */
+    200: Array<ProspectRead>;
+};
+
+export type ListProspectsResponse = ListProspectsResponses[keyof ListProspectsResponses];
+
+export type UpdateProspectStatusData = {
+    body: ProspectStatusUpdate;
+    path: {
+        /**
+         * Prospect Id
+         */
+        prospect_id: string;
+    };
+    query?: never;
+    url: '/api/v1/prospects/{prospect_id}';
+};
+
+export type UpdateProspectStatusErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateProspectStatusError = UpdateProspectStatusErrors[keyof UpdateProspectStatusErrors];
+
+export type UpdateProspectStatusResponses = {
+    /**
+     * Successful Response
+     */
+    200: ProspectRead;
+};
+
+export type UpdateProspectStatusResponse = UpdateProspectStatusResponses[keyof UpdateProspectStatusResponses];
